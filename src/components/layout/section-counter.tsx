@@ -4,16 +4,18 @@ import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 
 const sections = [
-  { id: "hero", label: "00 // Start" },
+  { id: "home", label: "00 // Start" },
   { id: "about", label: "01 // About" },
-  { id: "experience", label: "02 // Exp" },
-  { id: "projects", label: "03 // Work" },
-  { id: "skills", label: "04 // Tech" },
-  { id: "contact", label: "05 // End" },
+  { id: "timeline", label: "02 // Growth" },
+  { id: "experience", label: "03 // Exp" },
+  { id: "projects", label: "04 // Work" },
+  { id: "skills", label: "05 // Tech" },
+  { id: "achievements", label: "06 // Stats" },
+  { id: "contact", label: "07 // End" },
 ];
 
 export default function SectionCounter() {
-  const [activeSection, setActiveSection] = useState("hero");
+  const [activeSection, setActiveSection] = useState("home");
   const [isMounted, setIsMounted] = useState(false);
 
   useEffect(() => {

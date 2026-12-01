@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowLeft, GitBranch, ExternalLink, Calendar, User, Activity, Check, Zap, Mic } from "lucide-react";
+import { ArrowLeft, GitBranch, ExternalLink, Calendar, User, Activity, Check } from "lucide-react";
 import BrowserMockup from "@/components/ui/browser-mockup";
 import FloatingDevice from "@/components/ui/floating-device";
 import AnimatedSection from "@/components/ui/animated-section";
@@ -43,15 +43,11 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
   // BASE BACKGROUND
   let bgClass = "bg-[#050505]";
   if (project.slug === 'navastitva') bgClass = "bg-[#1a0a0e]";
-  else if (project.slug === 'climatrix') bgClass = "bg-[linear-gradient(to_bottom,#020813,#061124,#091833)]";
 
   return (
     <div className={`relative min-h-screen ${bgClass} selection:bg-white/20 overflow-x-hidden pb-32`}>
       {project.slug === 'navastitva' && (
          <div className="fixed inset-0 pointer-events-none -z-20 opacity-30 mix-blend-overlay" style={{ backgroundImage: 'url("data:image/svg+xml,%3Csvg viewBox=%220 0 200 200%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cfilter id=%22noiseFilter%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.65%22 numOctaves=%223%22 stitchTiles=%22stitch%22/%3E%3C/filter%3E%3Crect width=%22100%25%22 height=%22100%25%22 filter=%22url(%23noiseFilter)%22/%3E%3C/svg%3E")' }} />
-      )}
-      {project.slug === 'climatrix' && (
-         <div className="fixed inset-0 pointer-events-none -z-20 bg-[radial-gradient(ellipse_at_center,rgba(255,255,255,0.8)_1px,transparent_1px)] bg-[size:40px_40px] opacity-20" />
       )}
 
       <CustomCursor color={project.accent} />
@@ -105,87 +101,12 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
           {/* NAVASTITVA: COLLABORATION CALLOUT */}
           {project.slug === 'navastitva' && (
              <div className="mt-2 mb-8 inline-flex items-center gap-2 px-4 py-2 rounded-full border border-[#E8293A]/30 bg-[#E8293A]/10 text-[#E8293A] text-sm font-medium">
-                Lead Developer on a 2-person team
-             </div>
-          )}
-
-          {/* CLIMATRIX: VOICE SEARCH DEMO BLOCK */}
-          {project.slug === 'climatrix' && (
-             <div className="mt-2 mb-8 inline-flex items-center gap-4 px-6 py-3 rounded-full border border-[#3B82F6]/30 bg-black/40 backdrop-blur-md shadow-2xl text-[#3B82F6] text-sm font-medium relative overflow-hidden group">
-                <div className="absolute inset-0 bg-gradient-to-r from-transparent via-[#3B82F6]/10 to-transparent translate-x-[-100%] animate-[shimmer_2s_infinite]" />
-                <Mic className="w-5 h-5 animate-pulse" />
-                <span className="text-white/90">Say: <span className="font-bold">"New York"</span></span>
-                <div className="flex gap-1 items-center h-4 ml-2">
-                   {[1, 2, 3, 4, 5].map((i) => (
-                     <div key={i} className="w-1 bg-[#3B82F6] rounded-full animate-bounce" style={{ animationDelay: `${i * 0.1}s`, height: i % 2 === 0 ? '16px' : '8px' }} />
-                   ))}
-                </div>
+                Full Stack Developer Intern · MERN E-Certificate Portal &amp; Redesign
              </div>
           )}
         </AnimatedSection>
 
-        {/* SKILLBUDDY: HERO CHAT BUBBLE */}
-        {project.slug === 'skillbuddy' && (
-          <AnimatedSection delay={0.25} className="w-full max-w-lg mx-auto mb-16 flex flex-col gap-4 text-left">
-            <div className="flex justify-end">
-              <div className="bg-white/10 border border-white/10 text-white/90 px-5 py-3 rounded-2xl rounded-tr-sm text-sm shadow-xl">
-                I want to learn Python for Data Science in 4 weeks.
-              </div>
-            </div>
-            <div className="flex justify-start">
-              <div className="bg-[#8B5CF6]/20 border border-[#8B5CF6]/30 text-white px-5 py-4 rounded-2xl rounded-tl-sm text-sm relative overflow-hidden group shadow-xl">
-                <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/5 to-transparent translate-x-[-100%] animate-[shimmer_2s_infinite]" />
-                <p className="font-bold text-[#A78BFA] mb-1 flex items-center gap-2">
-                  <Zap className="w-4 h-4" /> Gemini AI
-                </p>
-                <p className="text-white/80 leading-relaxed">I've generated a custom 4-week path. Week 1 focuses on Pandas and NumPy fundamentals...</p>
-              </div>
-            </div>
-          </AnimatedSection>
-        )}
-
-        {/* NAVASTITVA: HUMAN IMPACT NUMBERS */}
-        {project.slug === 'navastitva' && (
-          <AnimatedSection delay={0.25} className="w-full max-w-2xl mx-auto mb-16 flex justify-around items-center bg-white/5 backdrop-blur-sm p-6 sm:p-8 rounded-[2rem] border border-[#E8293A]/20 shadow-[0_10px_40px_rgba(232,41,58,0.1)]">
-             <div className="flex flex-col items-center gap-1">
-               <span className="text-4xl sm:text-5xl font-bold text-white tracking-tight">10+</span>
-               <span className="text-[10px] sm:text-xs text-white/60 uppercase tracking-widest font-light mt-1">Pages Built</span>
-             </div>
-             <div className="w-px h-12 bg-white/10" />
-             <div className="flex flex-col items-center gap-1">
-               <span className="text-4xl sm:text-5xl font-bold text-[#E8293A] tracking-tight">3</span>
-               <span className="text-[10px] sm:text-xs text-white/60 uppercase tracking-widest font-light mt-1">Report Types</span>
-             </div>
-             <div className="w-px h-12 bg-white/10" />
-             <div className="flex flex-col items-center gap-1">
-               <span className="text-4xl sm:text-5xl font-bold text-white tracking-tight">10k+</span>
-               <span className="text-[10px] sm:text-xs text-white/60 uppercase tracking-widest font-light mt-1">Community Reach</span>
-             </div>
-          </AnimatedSection>
-        )}
-
-        {/* SPENTA ENGINEERS: LIGHTHOUSE SCORES */}
-        {project.slug === 'spenta-engineers' && (
-          <AnimatedSection delay={0.25} className="w-full max-w-2xl mx-auto mb-16 flex justify-between items-center bg-black/40 backdrop-blur-md p-6 sm:p-8 rounded-3xl border border-white/5 shadow-2xl">
-            {[
-              { label: "Performance", score: 98, dash: 295 },
-              { label: "Accessibility", score: 100, dash: 314 },
-              { label: "Best Practices", score: 95, dash: 282 },
-              { label: "SEO", score: 100, dash: 314 }
-            ].map((metric, i) => (
-              <div key={i} className="flex flex-col items-center gap-3 sm:gap-4">
-                 <div className="relative w-16 h-16 sm:w-20 sm:h-20 flex items-center justify-center">
-                    <svg className="w-full h-full transform -rotate-90 absolute inset-0">
-                      <circle cx="50%" cy="50%" r="45%" fill="none" stroke="rgba(255,255,255,0.05)" strokeWidth="4" />
-                      <circle cx="50%" cy="50%" r="45%" fill="none" stroke="#10B981" strokeWidth="4" strokeDasharray="314" strokeDashoffset={314 - metric.dash} className="transition-all duration-1000 ease-out" />
-                    </svg>
-                    <span className="text-[#10B981] font-mono text-xl sm:text-2xl">{metric.score}</span>
-                 </div>
-                 <span className="text-[9px] sm:text-[10px] text-white/50 uppercase tracking-widest text-center whitespace-nowrap">{metric.label}</span>
-              </div>
-            ))}
-          </AnimatedSection>
-        )}
+        {/* NAVASTITVA & SPENTA: remove invented numerical scorecards, keep gallery conditional */}
 
         <AnimatedSection delay={0.3} className="w-full">
           {/* Meta Grid */}
@@ -240,6 +161,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
       {/* ========================================================= */}
       {/* 2. HORIZONTAL CAROUSEL (MEDIUM SIZE, INFINITE LOOP) */}
       {/* ========================================================= */}
+      {project.gallery.length > 0 && (
       <div className="relative z-10 w-full mb-32 overflow-hidden flex flex-col items-center">
         <div className="flex w-max animate-scroll-x-4 pb-8 pt-4 hover:[animation-play-state:paused] group">
           {[...Array(4)].map((_, setIndex) => (
@@ -256,51 +178,6 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
                    <div className="w-[120px] sm:w-[150px] shadow-[0_30px_60px_rgba(0,0,0,0.7)] z-10 -ml-16 sm:-ml-24 mt-20 sm:mt-16 bg-black rounded-[2rem] p-2 border border-[#404040]">
                      <FloatingDevice imageUrl={project.gallery[2] || project.gallery[0]} />
                    </div>
-                </div>
-              )}
-
-              {/* SKILLBUDDY: CSS DASHBOARD AS FIRST ITEM IN GALLERY */}
-              {project.slug === 'skillbuddy' && setIndex === 0 && (
-                <div className="shrink-0 w-[85vw] sm:w-[450px] md:w-[650px] h-full flex items-center">
-                  <div className="w-full relative p-6 sm:p-8 rounded-[2rem] bg-[#0A0A0A]/80 backdrop-blur-xl border border-white/10 shadow-2xl flex flex-col gap-6">
-                    <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-[#8B5CF6] to-transparent" />
-                    <div className="flex justify-between items-end mb-2 border-b border-white/5 pb-4">
-                      <div>
-                        <h3 className="text-xl font-bold text-white mb-1 tracking-tight">Learning Progress</h3>
-                        <p className="text-white/50 text-xs font-light">Python Data Science Track</p>
-                      </div>
-                      <div className="text-right">
-                        <p className="text-3xl font-mono text-white font-light tracking-tighter">68%</p>
-                        <p className="text-[#10B981] text-[10px] font-bold tracking-widest uppercase mt-1">+12% this week</p>
-                      </div>
-                    </div>
-                    <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                      <div className="col-span-1 md:col-span-2 h-48 bg-white/[0.02] border border-white/5 rounded-2xl p-4 flex flex-col justify-end gap-2">
-                        <div className="flex items-end justify-between h-full gap-2 sm:gap-3">
-                          {[40, 70, 45, 90, 65, 85, 100].map((h, i) => (
-                            <div key={i} className="w-full bg-[#8B5CF6]/20 rounded-t-sm relative group/bar cursor-crosshair hover:bg-[#8B5CF6]/40 transition-colors" style={{ height: `${h}%` }}>
-                              <div className="absolute -top-8 left-1/2 -translate-x-1/2 bg-white text-black text-xs font-bold px-2 py-1 rounded opacity-0 group-hover/bar:opacity-100 transition-opacity">
-                                {h}
-                              </div>
-                            </div>
-                          ))}
-                        </div>
-                        <div className="flex justify-between text-[8px] text-white/30 uppercase font-mono mt-2 tracking-widest">
-                          <span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span>
-                        </div>
-                      </div>
-                      <div className="h-48 bg-white/[0.02] border border-white/5 rounded-2xl p-4 flex flex-col items-center justify-center relative">
-                        <svg className="w-24 h-24 transform -rotate-90">
-                          <circle cx="48" cy="48" r="38" fill="none" stroke="rgba(255,255,255,0.05)" strokeWidth="8" />
-                          <circle cx="48" cy="48" r="38" fill="none" stroke="#8B5CF6" strokeWidth="8" strokeDasharray="238" strokeDashoffset="76" />
-                        </svg>
-                        <div className="absolute inset-0 flex items-center justify-center flex-col">
-                          <span className="text-2xl font-mono font-light text-white">12</span>
-                          <span className="text-[8px] text-white/50 uppercase tracking-widest mt-1">Modules</span>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
                 </div>
               )}
 
@@ -327,6 +204,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
           <span className="text-[10px] uppercase tracking-[0.3em] font-bold">Hover to pause auto-scroll</span>
         </div>
       </div>
+      )}
 
       {/* ========================================================= */}
       {/* 3. CASE STUDY BODY */}
@@ -445,25 +323,6 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
           </AnimatedSection>
         )}
 
-        {/* SKILLBUDDY UX LOOP */}
-        {project.slug === 'skillbuddy' && (
-          <AnimatedSection className="mb-8 mt-4">
-            <h3 className="text-xl font-bold text-white mb-10 text-center tracking-tight">The AI Learning Loop</h3>
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-6 sm:gap-0 relative max-w-2xl mx-auto">
-              <div className="hidden sm:block absolute top-[32px] left-[15%] right-[15%] h-px bg-gradient-to-r from-transparent via-[#8B5CF6]/50 to-transparent -translate-y-1/2 z-0" />
-
-              {["Assess", "Generate", "Practice", "Track"].map((step, i) => (
-                <div key={i} className="flex-1 flex flex-col items-center z-10">
-                  <div className="w-16 h-16 rounded-2xl bg-[#0A0A0A] border border-[#8B5CF6]/30 flex items-center justify-center shadow-[0_0_20px_rgba(139,92,246,0.15)] mb-4 transition-transform hover:-translate-y-1 hover:shadow-[0_0_30px_rgba(139,92,246,0.3)] cursor-crosshair">
-                    <span className="text-[#8B5CF6] font-mono text-xl">{i + 1}</span>
-                  </div>
-                  <p className="text-white/80 font-medium text-sm tracking-wide">{step}</p>
-                </div>
-              ))}
-            </div>
-          </AnimatedSection>
-        )}
-
         {/* Architecture & Decisions */}
         <AnimatedSection className="relative">
           {/* IDEA 4: TECH-STACK CODE BACKGROUND */}
@@ -485,23 +344,6 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
                   {decision.label}
                 </h4>
                 <p className="text-base text-white/80 leading-relaxed font-light relative z-10">{decision.value}</p>
-                
-                {/* CLIMATRIX DYNAMIC THEMING SWATCHES */}
-                {project.slug === 'climatrix' && decision.label === 'Dynamic Theming' && (
-                  <div className="mt-6 flex gap-2 w-full max-w-xs z-10 relative">
-                     {[
-                       {name: 'Clear', hex: '#3B82F6'},
-                       {name: 'Rain', hex: '#64748B'},
-                       {name: 'Snow', hex: '#E2E8F0'},
-                       {name: 'Storm', hex: '#1E1B4B'}
-                     ].map((swatch, idx) => (
-                        <div key={idx} className="flex-1 flex flex-col items-center gap-2">
-                           <div className="w-full h-8 rounded-md shadow-inner border border-white/10" style={{ backgroundColor: swatch.hex }} />
-                           <span className="text-[9px] text-white/50 uppercase tracking-wider">{swatch.name}</span>
-                        </div>
-                     ))}
-                  </div>
-                )}
               </div>
             ))}
           </div>
@@ -532,63 +374,6 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
                 <p className="text-white font-bold tracking-wide">Python Engine + YOLOv8 Map</p>
               </div>
             </div>
-          ) : project.slug === 'skillbuddy' ? (
-            <div className="relative p-12 rounded-[2rem] bg-[#0A0A0A] border border-white/5 flex flex-col md:flex-row items-center justify-center gap-8 lg:gap-12 overflow-hidden shadow-2xl group">
-              <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(139,92,246,0.05),transparent_70%)] pointer-events-none" />
-
-              {/* React Node */}
-              <div className="flex flex-col items-center p-6 bg-white/[0.02] border border-white/10 rounded-2xl w-48 z-10 hover:bg-white/[0.04] transition-all duration-500 hover:scale-105">
-                <p className="text-white/50 text-[10px] uppercase tracking-widest mb-3">Frontend</p>
-                <p className="text-white font-bold text-lg">React UI</p>
-              </div>
-
-              {/* Connecting lines - Desktop */}
-              <div className="hidden md:flex flex-1 h-px bg-gradient-to-r from-transparent via-[#8B5CF6] to-transparent relative min-w-[50px]">
-                <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-[10px] text-[#8B5CF6] bg-[#0A0A0A] px-3 py-1 font-mono border border-[#8B5CF6]/30 rounded-full tracking-widest shadow-[0_0_15px_rgba(139,92,246,0.2)]">REST_API</div>
-              </div>
-
-              {/* Gemini Core */}
-              <div className="relative flex flex-col items-center p-8 bg-[#8B5CF6]/10 border border-[#8B5CF6]/50 rounded-full w-56 h-56 justify-center shadow-[0_0_50px_rgba(139,92,246,0.2)] z-10 cursor-crosshair transition-all duration-700 hover:scale-110 hover:bg-[#8B5CF6]/20">
-                <div className="absolute inset-0 rounded-full border border-[#8B5CF6]/20 animate-[ping_3s_infinite]" />
-                <Zap className="w-10 h-10 text-[#8B5CF6] mb-3 transition-transform duration-500" />
-                <p className="text-white font-black text-2xl tracking-tighter">Gemini AI</p>
-                <p className="text-white/50 text-[10px] uppercase tracking-widest mt-2">Intelligence Core</p>
-              </div>
-
-              {/* Connecting lines - Desktop */}
-              <div className="hidden md:flex flex-1 h-px bg-gradient-to-r from-[#8B5CF6] via-transparent to-transparent relative min-w-[50px]">
-                <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-[10px] text-[#8B5CF6] bg-[#0A0A0A] px-3 py-1 font-mono border border-[#8B5CF6]/30 rounded-full tracking-widest shadow-[0_0_15px_rgba(139,92,246,0.2)]">NoSQL</div>
-              </div>
-
-              {/* Backend Node */}
-              <div className="flex flex-col items-center p-6 bg-white/[0.02] border border-white/10 rounded-2xl w-48 z-10 hover:bg-white/[0.04] transition-all duration-500 hover:scale-105">
-                <p className="text-white/50 text-[10px] uppercase tracking-widest mb-3">Database</p>
-                <p className="text-white font-bold text-lg">MongoDB</p>
-              </div>
-            </div>
-          ) : project.slug === 'climatrix' ? (
-             <div className="relative p-12 rounded-[2rem] bg-gradient-to-b from-[#0A192F] to-[#0A0A0A] border border-white/5 flex flex-col items-center gap-12 overflow-hidden shadow-2xl group">
-               {/* Client Hooks Layer */}
-               <div className="w-full max-w-xl p-8 rounded-2xl border border-white/10 bg-white/5 backdrop-blur-md relative z-10 shadow-[0_0_50px_rgba(59,130,246,0.1)]">
-                 <div className="absolute -top-3 left-6 px-3 py-1 bg-[#3B82F6] text-white text-[10px] font-bold uppercase tracking-widest rounded-full shadow-[0_0_10px_rgba(59,130,246,0.5)]">Client Layer</div>
-                 <div className="flex justify-center gap-4 flex-wrap">
-                    <span className="px-4 py-2 rounded-xl bg-[#3B82F6]/20 border border-[#3B82F6]/30 font-mono text-sm text-white shadow-inner">useGeolocationWeather()</span>
-                    <span className="px-4 py-2 rounded-xl bg-[#3B82F6]/20 border border-[#3B82F6]/30 font-mono text-sm text-white shadow-inner">useClock()</span>
-                 </div>
-               </div>
-               
-               {/* Arrow down */}
-               <div className="h-16 w-px bg-gradient-to-b from-[#3B82F6]/50 to-transparent relative">
-                  <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-2 h-2 rounded-full bg-[#3B82F6]/50 animate-[ping_2s_infinite]" />
-               </div>
-
-               {/* API Layer */}
-               <div className="w-full max-w-xl p-8 rounded-2xl border border-white/10 bg-black/50 backdrop-blur-md relative z-10 flex justify-center gap-8">
-                 <div className="absolute -top-3 left-6 px-3 py-1 bg-white/20 text-white text-[10px] font-bold uppercase tracking-widest rounded-full">External APIs</div>
-                 <span className="text-white/70 font-bold tracking-widest bg-white/5 px-4 py-2 rounded-lg border border-white/10">OpenWeatherMap</span>
-                 <span className="text-white/70 font-bold tracking-widest bg-white/5 px-4 py-2 rounded-lg border border-white/10">Geocoding API</span>
-               </div>
-             </div>
           ) : (
             <div className="flex flex-col gap-4">
               {project.architecture.layers.map((layer, i) => (

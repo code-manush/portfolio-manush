@@ -1,44 +1,48 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { TerminalSquare, Briefcase, Code } from "lucide-react";
+import { Cpu, TerminalSquare, Briefcase } from "lucide-react";
 
 const experiences = [
   {
-    role: "Full Stack Developer",
-    company: "Spenta Engineers",
-    duration: "Present",
-    icon: <TerminalSquare className="w-5 h-5" />,
+    role: "Contractual Software Development Engineer",
+    company: "Xelron",
+    location: "Ahmedabad, Gujarat",
+    duration: "August 2026 – Present",
+    icon: <Cpu className="w-5 h-5" />,
     color: "#E8293A",
     responsibilities: [
-      "End-to-end development of robust web applications.",
-      "Deployment and cloud infrastructure management.",
-      "SEO optimization for maximum visibility.",
-      "Ongoing maintenance and scalable feature enhancements.",
+      "Working on AI-powered product development.",
+      "Developing full-stack application features using modern technologies.",
+      "Working with LLMs, prompt engineering, and Generative AI.",
+      "Developing and optimizing APIs.",
+      "Following Agile development practices and collaborating on software delivery.",
+    ],
+  },
+  {
+    role: "Full Stack Developer",
+    company: "Spenta Engineers",
+    location: "Vadodara, Gujarat",
+    duration: "December 2025 – June 2026",
+    icon: <TerminalSquare className="w-5 h-5" />,
+    color: "#FF6B35",
+    responsibilities: [
+      "Developed the company's official website, covering UI/UX, frontend implementation, and production deployment.",
+      "Built a responsive product catalogue for precision drilling tools.",
+      "Worked on website maintenance, performance improvements, and technical support.",
     ],
   },
   {
     role: "Full Stack Developer Intern",
     company: "Nav Astitva Foundation",
-    duration: "Past",
+    location: "Patna, Bihar",
+    duration: "December 2025 – May 2026",
     icon: <Briefcase className="w-5 h-5" />,
-    color: "#FF6B35",
-    responsibilities: [
-      "MERN stack development for core NGO platforms.",
-      "Engineered an automated certificate generation system.",
-      "Built a scalable web platform to handle growing traffic.",
-    ],
-  },
-  {
-    role: "Open Source Contributor",
-    company: "GirlScript Summer of Code",
-    duration: "Past",
-    icon: <Code className="w-5 h-5" />,
     color: "#9B1C2E",
     responsibilities: [
-      "Actively contributed to various open-source repositories.",
-      "Collaborated with the community to resolve complex issues.",
-      "Enhanced codebase quality and documentation.",
+      "Developed a MERN-based e-certificate portal for certificate generation, issuance, and distribution.",
+      "Improved the organization's website with a responsive redesign.",
+      "Implemented and maintained certificate-related workflows.",
     ],
   },
 ];
@@ -120,7 +124,9 @@ export default function Experience() {
                       </div>
                       <div>
                         <h3 className="text-xl font-bold font-heading text-white">{exp.role}</h3>
-                        <h4 className="text-muted-foreground font-medium">{exp.company}</h4>
+                        <h4 className="text-muted-foreground font-medium">
+                          {exp.company} <span className="text-white/30">·</span> <span className="text-sm text-white/50">{exp.location}</span>
+                        </h4>
                       </div>
                     </div>
                     <span

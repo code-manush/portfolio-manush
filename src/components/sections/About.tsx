@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Code2, Trophy, GitMerge, Rocket } from "lucide-react";
+import { Code2, Trophy, GraduationCap, Cpu } from "lucide-react";
 import DecryptedText from "@/components/ui/decrypted-text";
 import MagneticTag from "@/components/ui/magnetic-tag";
 import TiltCard from "@/components/ui/tilt-card";
@@ -9,27 +9,27 @@ import CodeStreamBackground from "@/components/ui/code-stream-background";
 
 const stats = [
   {
-    title: "3★",
+    title: "Full-Stack & AI",
+    subtitle: "Web Apps & Applied AI Systems",
+    icon: <Cpu className="w-7 h-7" />,
+    color: "#E8293A",
+  },
+  {
+    title: "300+",
+    subtitle: "LeetCode Problems Solved",
+    icon: <Code2 className="w-7 h-7" />,
+    color: "#FF6B35",
+  },
+  {
+    title: "3-Star",
     subtitle: "CodeChef Rating",
     icon: <Trophy className="w-7 h-7" />,
     color: "#E8293A",
   },
   {
-    title: "200+",
-    subtitle: "DSA Problems Solved",
-    icon: <Code2 className="w-7 h-7" />,
-    color: "#FF6B35",
-  },
-  {
-    title: "Production",
-    subtitle: "Ready Projects Built",
-    icon: <Rocket className="w-7 h-7" />,
-    color: "#E8293A",
-  },
-  {
-    title: "Full Stack & AI",
-    subtitle: "Systems Architected",
-    icon: <GitMerge className="w-7 h-7" />,
+    title: "B.Tech CSE",
+    subtitle: "IIIT Vadodara (2024–2028)",
+    icon: <GraduationCap className="w-7 h-7" />,
     color: "#9B1C2E",
   },
 ];
@@ -72,20 +72,22 @@ export default function About() {
               style={{ borderColor: "rgba(232,41,58,0.3)" }}
             >
               <p>
-                I don't just write code; I architect systems. As a{" "}
-                <strong className="text-white font-semibold">Full Stack Developer</strong>{" "}
-                and{" "}
-                <strong className="text-white font-semibold">AI Engineer</strong>, I specialize in bridging
-                the gap between cutting-edge machine learning models and seamless web applications.
+                I am a <strong className="text-white font-semibold">Computer Science and Engineering</strong> undergraduate at{" "}
+                <strong className="text-white font-semibold">IIIT Vadodara</strong> interested in building practical software solutions through{" "}
+                <strong className="text-white font-semibold">full-stack development</strong> and{" "}
+                <strong className="text-white font-semibold">applied artificial intelligence</strong>.
               </p>
               <p>
-                From deploying computer vision models like YOLOv8 to building scalable MERN stack architectures, my focus is always on delivering robust, production-ready solutions.
+                My experience includes developing web applications, working with modern backend technologies, and integrating AI capabilities such as LLMs, embeddings, and retrieval-based systems.
+              </p>
+              <p>
+                I actively practice problem-solving and participate in competitive programming and hackathons.
               </p>
             </div>
 
             {/* Tags */}
             <div className="flex flex-wrap gap-3 mt-4">
-              {["Full Stack Dev", "AI Engineering", "Problem Solving", "Open Source", "Production Deployments"].map((tag) => (
+              {["Full-Stack Dev", "Applied AI & LLMs", "Retrieval Systems", "Competitive Programming", "Hackathons"].map((tag) => (
                 <MagneticTag key={tag}>
                   <span
                     className="text-xs px-4 py-2 rounded-full font-mono text-white/70 border transition-all duration-300 hover:text-white hover:border-primary/60 hover:bg-primary/10 hover:shadow-[0_0_20px_rgba(232,41,58,0.2)] cursor-default block"

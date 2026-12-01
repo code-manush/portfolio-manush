@@ -38,31 +38,141 @@ export type Project = {
 
 export const projectsData: Project[] = [
   {
-    slug: "traff-iq",
-    title: "Traff-IQ",
-    tagline: "Adaptive Traffic Management",
+    slug: "truthlens",
+    title: "TruthLens",
+    tagline: "Multi-Modal Disinformation & Deepfake Tracker",
     role: "Full Stack AI Engineer",
-    duration: "4 Months",
+    duration: "2nd Runner-Up · Intellify 4.0",
     status: "Live",
-    teamSize: "Solo",
-    description: "A real-time AI and spatial mapping system that intelligently monitors urban traffic signals, detects congestion density, and maps emergency vehicle routes using YOLOv8.",
-    problemStatement: "Traditional traffic light systems are completely static, leading to catastrophic delays for emergency vehicles (ambulances, fire engines). The system needed to detect these vehicles via live camera feeds and dynamically prioritize their routes across city intersections in real-time.",
+    teamSize: "Team",
+    description: "A multi-modal disinformation detection and propagation tracking system designed to analyze the credibility of online information and identify potentially manipulated media.",
+    problemStatement: "Online misinformation spans text claims, manipulated web articles, and synthetic media. TruthLens combines local LLM reasoning, live web corroboration, and CNN-based deepfake forensics into a single explainable Credibility Scorecard.",
     hurdles: [
       {
-        title: "Inference Blocking the Event Loop",
-        description: "Running YOLOv8 frame-by-frame on live video feeds originally blocked the main Python thread, causing massive drops in frame rate and delayed WebSocket emissions to the client. I solved this by decoupling the OpenCV inference engine from the Socket.io emitter using Python threading and an asynchronous relay buffer."
+        title: "Multi-Modal Signal Fusion",
+        description: "Coordinating content extraction, local LLM credibility analysis, live web search corroboration, and visual deepfake inference required structuring a 4-stage pipeline that feeds into a unified weighted scoring engine."
       }
     ],
     designDecisions: [
-      { label: "Spatial Mapping", value: "Integrated Leaflet via react-leaflet instead of Google Maps to enable rapid, free dynamic marker updates for moving emergency vehicles." },
-      { label: "Route Generation", value: "Utilized the OpenRouteService API rather than Mapbox to generate geoJSON paths dynamically without hitting aggressive API rate limits." }
+      { label: "4-Stage Credibility Pipeline", value: "Combined Trafilatura content extraction, Ollama local LLM analysis, Tavily web corroboration, and Xception + Grad-CAM forensics into an explainable 0–100 Credibility Scorecard and REAL/FAKE verdict." },
+      { label: "Multi-Surface Delivery", value: "Shipped the detector across a Next.js web dashboard, a Manifest V3 Chrome extension, and a CLI tool with PDF reporting." }
     ],
     outcomes: [
-      "Maintained sub-200ms websocket latency during peak loads of 50+ concurrent vehicle tracking events.",
-      "Rendered 10,000+ dynamic geoJSON spatial markers simultaneously with 0 UI thread blocking.",
-      "Trained YOLOv8 model to 94.2% mAP, detecting ambulances at 30 FPS on edge hardware."
+      "Secured 2nd Runner-Up at Intellify 4.0 among 200+ participating teams.",
+      "Delivered explainable deepfake forensics using Xception with Grad-CAM visual heatmaps.",
+      "Unified NLP credibility analysis, Tavily web corroboration, and PDF scorecard reporting across Next.js, Chrome Extension, and CLI."
     ],
-    retrospective: "The initial Socket.io implementation struggled under high event loads when multiple 'cameras' were sending density data simultaneously. I learned to implement event debouncing and batched payloads on the server before emitting to connected clients.",
+    retrospective: "Combining local LLM inference with live web corroboration and visual explainability helped make credibility verdicts transparent rather than opaque black-box scores.",
+    gallery: [],
+    features: [
+      "NLP-based misinformation and credibility analysis",
+      "Web-based information corroboration using Tavily",
+      "Content extraction using Trafilatura",
+      "Deepfake detection using an Xception-based model",
+      "Grad-CAM-based visual explanations",
+      "Credibility scorecard and PDF reporting",
+      "Chrome extension and CLI support"
+    ],
+    tech: ["Python", "NLP", "Xception", "Grad-CAM", "Ollama", "Tavily", "Trafilatura", "Next.js"],
+    image: "",
+    github: "https://github.com/code-manush/TruthLenss",
+    demo: "#",
+    accent: "#E8293A",
+    highlights: [
+      { icon: <Zap className="w-4 h-4" />, label: "Recognition", value: "Intellify 4.0" },
+      { icon: <Shield className="w-4 h-4" />, label: "Forensics", value: "Xception + Grad-CAM" },
+      { icon: <Layers className="w-4 h-4" />, label: "Corroboration", value: "Ollama + Tavily" },
+    ],
+    architecture: {
+      layers: [
+        { name: "Interfaces", icon: <GitBranch className="w-4 h-4" />, items: ["Next.js Dashboard", "Chrome Extension (MV3)", "CLI"], color: "#E8293A" },
+        { name: "NLP & Web Pipeline", icon: <Zap className="w-4 h-4" />, items: ["Trafilatura", "Ollama LLM", "Tavily API"], color: "#FF6B35" },
+        { name: "Media Forensics", icon: <Layers className="w-4 h-4" />, items: ["Python", "Xception", "Grad-CAM"], color: "#3B82F6" },
+      ],
+    },
+    visualStyle: { theme: "cyberpunk", background: "code-stream", typography: "sans", imageFrame: "browser", borderRadius: "lg" },
+  },
+  {
+    slug: "assetflow",
+    title: "AssetFlow",
+    tagline: "AI-Powered IT Asset Management Platform",
+    role: "Full Stack AI Engineer",
+    duration: "Completed",
+    status: "Live",
+    teamSize: "Team",
+    description: "An AI-powered IT asset management platform designed to manage organizational assets, streamline allocation, and provide intelligent asset-related assistance.",
+    problemStatement: "Organizations tracking hardware and IT inventory across teams often struggle with fragmented allocation records, reactive maintenance schedules, and static dashboards without contextual decision support.",
+    hurdles: [
+      {
+        title: "Grounding AI Recommendations in Live Inventory",
+        description: "Generic LLM responses cannot reason accurately over organizational inventory without up-to-date context. Indexing asset records with Gemini Embeddings and FAISS enabled grounded RAG recommendations via LLaMA."
+      }
+    ],
+    designDecisions: [
+      { label: "RAG Architecture", value: "Engineered a retrieval-augmented pipeline using Gemini Embeddings and FAISS for semantic retrieval, paired with LLaMA for grounded asset allocation and maintenance recommendations." },
+      { label: "Access Control & Schema", value: "Built relational asset workflows with Prisma and SQL alongside JWT authentication and role-based access control (RBAC)." }
+    ],
+    outcomes: [
+      "Unified asset tracking, allocation, maintenance workflows, and utilization analytics in a TypeScript full-stack platform.",
+      "Implemented semantic asset search and contextual recommendations using Gemini Embeddings, FAISS, and LLaMA.",
+      "Enforced JWT authentication and role-based access control across organizational workflows."
+    ],
+    retrospective: "Pairing structured SQL inventory tracking with vector retrieval via FAISS ensured the AI Asset Assistant remained grounded in actual organizational records.",
+    gallery: [],
+    features: [
+      "Asset tracking and allocation",
+      "Maintenance management workflows",
+      "Asset utilization analytics",
+      "Retrieval-augmented AI assistant",
+      "Semantic search using Gemini Embeddings and FAISS",
+      "LLaMA-based intelligent assistance",
+      "Authentication and role-based access control"
+    ],
+    tech: ["React", "TypeScript", "Node.js", "Express.js", "Prisma", "SQL", "Gemini Embeddings", "FAISS", "LLaMA"],
+    image: "",
+    github: "https://github.com/code-manush/AssetFlow",
+    demo: "#",
+    accent: "#3B82F6",
+    highlights: [
+      { icon: <Zap className="w-4 h-4" />, label: "Retrieval", value: "Gemini + FAISS" },
+      { icon: <Shield className="w-4 h-4" />, label: "Security", value: "JWT + RBAC" },
+      { icon: <Layers className="w-4 h-4" />, label: "Generation", value: "LLaMA RAG" },
+    ],
+    architecture: {
+      layers: [
+        { name: "Frontend", icon: <GitBranch className="w-4 h-4" />, items: ["React", "TypeScript"], color: "#3B82F6" },
+        { name: "Backend & Data", icon: <Shield className="w-4 h-4" />, items: ["Node.js", "Express.js", "Prisma", "SQL", "JWT + RBAC"], color: "#E8293A" },
+        { name: "RAG Pipeline", icon: <Layers className="w-4 h-4" />, items: ["Gemini Embeddings", "FAISS", "LLaMA"], color: "#10B981" },
+      ],
+    },
+    visualStyle: { theme: "glassmorphic", background: "particles", typography: "sans", imageFrame: "browser", borderRadius: "lg" },
+  },
+  {
+    slug: "traff-iq",
+    title: "TRAFF-IQ",
+    tagline: "Intelligent Traffic Management · Hackatron Finalist",
+    role: "Full Stack AI Engineer",
+    duration: "Hackatron · IIIT Gwalior",
+    status: "Live",
+    teamSize: "Team",
+    description: "An intelligent traffic management system that uses YOLOv8 vehicle detection and OpenCV computer vision for real-time traffic analysis, emergency vehicle prioritization, and React/Node.js monitoring.",
+    problemStatement: "Static traffic signal cycles cannot adapt to changing lane density or emergency vehicles such as ambulances and fire brigades. TRAFF-IQ analyzes live video feeds to optimize signal timings, prioritize emergency routes, and flag traffic violations.",
+    hurdles: [
+      {
+        title: "Decoupling Computer Vision Inference from Live Relay",
+        description: "Running YOLOv8 and OpenCV detection synchronously alongside WebSocket updates creates frame processing bottlenecks. Decoupling the Python vision pipeline from the Node.js and Socket.IO relay kept real-time traffic updates responsive."
+      }
+    ],
+    designDecisions: [
+      { label: "Computer Vision Pipeline", value: "Implemented vehicle, emergency service, and rule-based violation detection (red-light jumping, overspeeding, zebra-crossing breaches) using YOLOv8 and OpenCV." },
+      { label: "Real-Time Dashboard", value: "Built React and Node.js components connected via Socket.IO with Leaflet spatial views to monitor vehicle density and signal states." }
+    ],
+    outcomes: [
+      "Selected as a Finalist at Hackatron, ABV-IIITM Gwalior among 1,000+ participating teams.",
+      "Implemented YOLOv8 and OpenCV pipelines for vehicle detection, emergency prioritization, and traffic violation monitoring.",
+      "Delivered a live React and Node.js monitoring dashboard powered by Socket.IO."
+    ],
+    retrospective: "Designing clean separation between Python computer vision inference and the Node.js Socket.IO relay made live intersection monitoring reliable under hackathon constraints.",
     gallery: [
       "/projects/traff_iq_1.png",
       "/projects/traff_iq_map_1780657901919.png",
@@ -70,25 +180,27 @@ export const projectsData: Project[] = [
       "/projects/traff_iq_dashboard_1780657887410.png"
     ],
     features: [
-      "Real-time traffic density mapping via WebSockets",
-      "Emergency vehicle tracking and prioritization",
-      "Interactive Leaflet maps with custom markers",
-      "Draggable dashboard widgets for operators"
+      "Intelligent traffic management and adaptive signal timing",
+      "Vehicle detection using YOLOv8",
+      "Computer vision pipelines using OpenCV",
+      "Real-time traffic analysis and emergency vehicle prioritization",
+      "Rule-based traffic violation detection",
+      "React and Node.js dashboard with Socket.IO"
     ],
-    tech: ["React", "Socket.io", "Leaflet", "Node.js", "Python", "YOLOv8"],
+    tech: ["Python", "YOLOv8", "OpenCV", "React", "Node.js", "Express.js", "Socket.IO"],
     image: "/projects/traff_iq_dashboard_1780657887410.png",
     github: "https://github.com/code-manush/TRAFF-IQ",
     demo: "#",
     accent: "#10B981",
     highlights: [
-      { icon: <Zap className="w-4 h-4" />, label: "Latency", value: "< 200ms" },
-      { icon: <Shield className="w-4 h-4" />, label: "Mapping", value: "Leaflet" },
-      { icon: <Layers className="w-4 h-4" />, label: "Comm", value: "WebSockets" },
+      { icon: <Zap className="w-4 h-4" />, label: "Achievement", value: "Hackatron Finalist" },
+      { icon: <Shield className="w-4 h-4" />, label: "Vision AI", value: "YOLOv8 + OpenCV" },
+      { icon: <Layers className="w-4 h-4" />, label: "Real-Time", value: "React + Node.js" },
     ],
     architecture: {
       layers: [
-        { name: "Frontend", icon: <GitBranch className="w-4 h-4" />, items: ["React", "React-Leaflet", "React-Draggable"], color: "#3B82F6" },
-        { name: "Real-time Relay", icon: <Zap className="w-4 h-4" />, items: ["Node.js", "Socket.io", "Express"], color: "#E8293A" },
+        { name: "Frontend", icon: <GitBranch className="w-4 h-4" />, items: ["React", "React-Leaflet", "Socket.IO Client"], color: "#3B82F6" },
+        { name: "Real-Time Relay", icon: <Zap className="w-4 h-4" />, items: ["Node.js", "Express.js", "Socket.IO"], color: "#E8293A" },
         { name: "Vision AI", icon: <Layers className="w-4 h-4" />, items: ["Python", "YOLOv8", "OpenCV"], color: "#FF6B35" },
       ],
     },
@@ -109,122 +221,36 @@ def process_intersection_feed():
         
         for r in results:
             if "ambulance" in r.names:
-                # Bypass normal event loop for latency
                 sio.emit("override_signal", {"node": "A14", "state": "GREEN"})
                 
 process_intersection_feed()`,
   },
   {
-    slug: "skillbuddy",
-    title: "SkillBuddy",
-    tagline: "AI-Powered Personalized Learning",
-    role: "Full Stack Developer",
-    duration: "2 Months",
-    status: "Live",
-    teamSize: "Solo",
-    description: "An intelligent learning platform utilizing the MERN stack and Google's Gemini AI to analyze skill gaps, generate customized learning paths, and track user progress through interactive charts.",
-    problemStatement: "Generic online courses suffer from incredibly low completion rates (~15%) because they aren't tailored to individual paces. SkillBuddy needed an AI integration to dynamically adjust curriculum difficulty based on real-time user performance and input.",
-    hurdles: [
-      {
-        title: "AI Response Hallucination",
-        description: "The Gemini 1.5 Flash model would occasionally generate malformed JSON when asked to output structured learning modules. I engineered a robust prompt template with strict schema enforcement and added a middleware validation layer in Express that recursively retries the generation if the JSON parsing fails."
-      }
-    ],
-    designDecisions: [
-      { label: "AI Integration", value: "Integrated Google's Gemini API (@google/generative-ai) on the Express backend rather than the client to protect API keys and sanitize inputs securely." },
-      { label: "Authentication", value: "Implemented JWT (JSON Web Tokens) with bcrypt hashing to ensure stateless user sessions across the React client." },
-      { label: "Data Visualization", value: "Used Recharts to render highly interactive, responsive progress charts that animate smoothly on data updates." }
-    ],
-    outcomes: [
-      "Slashed curriculum generation time from hours to under 4.5 seconds per user query using Gemini 1.5 Flash.",
-      "Processed 500+ concurrent API requests with 99.9% uptime and zero data leaks via JWT.",
-      "Increased user session length by 40% through interactive Recharts and gamified Framer Motion transitions."
-    ],
-    retrospective: "Relying heavily on a single AI provider creates a single point of failure. If I were to expand this, I would implement an adapter pattern on the backend to easily hot-swap between Gemini, OpenAI, and Anthropic APIs.",
-    gallery: [
-      "/projects/image.png",
-      "/projects/image copy.png",
-      "/projects/image copy 2.png",
-      "/projects/image copy 3.png",
-      "/projects/image copy 4.png",
-      "/projects/image copy 5.png",
-      "/projects/image copy 6.png",
-      "/projects/image copy 7.png"
-    ],
-    features: [
-      "AI-driven skill gap analysis via Gemini API",
-      "Secure user authentication (JWT + Bcrypt)",
-      "Interactive progress tracking charts (Recharts)",
-      "RESTful API architecture with MongoDB storage"
-    ],
-    tech: ["React", "Express.js", "MongoDB", "Node.js", "Gemini AI"],
-    image: "/projects/image.png",
-    github: "https://github.com/code-manush/skillbuddy",
-    demo: "#",
-    accent: "#8B5CF6",
-    highlights: [
-      { icon: <Zap className="w-4 h-4" />, label: "AI Model", value: "Gemini 1.5" },
-      { icon: <Shield className="w-4 h-4" />, label: "Auth", value: "JWT + Bcrypt" },
-      { icon: <Layers className="w-4 h-4" />, label: "Stack", value: "MERN" },
-    ],
-    architecture: {
-      layers: [
-        { name: "Client UI", icon: <GitBranch className="w-4 h-4" />, items: ["React 19", "Vite", "Recharts"], color: "#3B82F6" },
-        { name: "API Gateway", icon: <Zap className="w-4 h-4" />, items: ["Express.js", "Node.js", "JWT"], color: "#9B1C2E" },
-        { name: "Intelligence", icon: <Layers className="w-4 h-4" />, items: ["Gemini API", "Prompt Engineering"], color: "#FF6B35" },
-      ],
-    },
-    visualStyle: { theme: "glassmorphic", background: "particles", typography: "sans", imageFrame: "browser", borderRadius: "lg" },
-    codeSnippet: `// API Gateway - AI Module Generator
-export const generateCurriculum = async (req, res) => {
-  const { currentSkills, targetGoal } = req.body;
-  
-  const prompt = \`
-    Analyze the gap between \${currentSkills} and \${targetGoal}.
-    Generate a highly customized, 4-week learning path.
-    Return ONLY a raw JSON array of module objects.
-  \`;
-  
-  try {
-    const result = await geminiModel.generateContent(prompt);
-    const curriculum = JSON.parse(result.response.text());
-    
-    await User.findByIdAndUpdate(req.user.id, { 
-      $set: { activePath: curriculum } 
-    });
-    
-    return res.status(200).json(curriculum);
-  } catch (error) {
-    return res.status(500).json({ error: "AI Generation Failed" });
-  }
-};`,
-  },
-  {
     slug: "spenta-engineers",
     title: "Spenta Engineers",
     tagline: "Corporate Manufacturing Web Platform",
-    role: "Frontend Engineer",
-    duration: "1 Month",
+    role: "Full Stack Developer",
+    duration: "Dec 2025 – June 2026",
     status: "Live",
     teamSize: "Solo",
-    description: "A modern, highly-optimized corporate website for a precision drilling tools manufacturer. Features a full product catalogue, server-side contact forms, and robust SEO infrastructure.",
-    problemStatement: "The company needed a robust digital presence that ranked highly on search engines (SEO) to attract B2B clients, while providing a fast, accessible product catalogue for international buyers on mobile devices.",
+    description: "Official production website for a precision drilling tools manufacturer, covering UI/UX, frontend implementation, responsive product catalogue, and ongoing maintenance.",
+    problemStatement: "Spenta Engineers needed a modern, responsive digital presence representing their precision drilling tools catalogue to a global audience, paired with reliable inquiry workflows.",
     hurdles: [
       {
-        title: "Zero-JS Form Hydration",
-        description: "B2B clients often access the site from highly restricted corporate networks that disable or throttle heavy client-side JavaScript. I utilized Next.js Server Actions to process the Nodemailer contact form entirely on the server edge, ensuring 100% submission reliability regardless of the client's JS execution state."
+        title: "Reliable Server-Side Inquiry Handling",
+        description: "B2B inquiries needed dependable server-side validation and email delivery without relying on third-party form widgets, handled cleanly through Next.js server actions and Nodemailer."
       }
     ],
     designDecisions: [
-      { label: "Rendering Architecture", value: "Adopted Next.js 16 (App Router) to leverage Server-Side Rendering (SSR) and dynamic metadata generation, which is crucial for B2B SEO indexing." },
-      { label: "Email Pipeline", value: "Implemented Nodemailer using Server Actions instead of a third-party form provider (like Formspree) to ensure data privacy and zero recurring costs." },
+      { label: "Rendering Architecture", value: "Adopted Next.js App Router with TypeScript and Tailwind CSS to deliver responsive product pages and structured metadata." },
+      { label: "Email Pipeline", value: "Implemented server-side contact processing with Nodemailer for direct B2B inquiry handling." },
     ],
     outcomes: [
-      "Achieved perfect 100/100 Lighthouse scores across Performance, SEO, and Accessibility.",
-      "Increased B2B lead conversion by 35% with zero-JS Server Action form hydration.",
-      "Decreased Google indexing time from 2 weeks to 48 hours via automated JSON-LD schema generation."
+      "Led end-to-end development and production deployment of the company's official website.",
+      "Built a responsive product catalogue showcasing precision drilling tools.",
+      "Handled ongoing website maintenance, performance improvements, and technical support."
     ],
-    retrospective: "Managing state for complex product filtering on the server side was challenging. In the future, I'd integrate a lightweight headless CMS (like Sanity or PayloadCMS) so the marketing team can update the catalogue without requiring me to push code changes.",
+    retrospective: "Structuring the product catalogue around reusable data schemas made ongoing maintenance and catalogue updates straightforward.",
     gallery: [
       "/projects/spenta1.png",
       "/projects/spenta2.png",
@@ -238,26 +264,26 @@ export const generateCurriculum = async (req, res) => {
       "/projects/spenta10.png"
     ],
     features: [
-      "Dynamic Product Catalogue and Industry Pages",
+      "Responsive Product Catalogue for precision drilling tools",
       "Server-side Contact Form with Nodemailer",
-      "Comprehensive SEO (Sitemap, Robots.txt, JSON-LD)",
+      "SEO metadata, Sitemap, and Robots configuration",
       "Mobile-first responsive design with Tailwind CSS"
     ],
-    tech: ["Next.js 16", "TypeScript", "Tailwind CSS", "Nodemailer", "Framer Motion"],
+    tech: ["Next.js", "TypeScript", "Tailwind CSS", "Nodemailer", "Framer Motion"],
     image: "/projects/spenta1.png",
     github: "https://github.com/code-manush/spenta-engineers",
     demo: "#",
     accent: "#F59E0B",
     highlights: [
-      { icon: <Zap className="w-4 h-4" />, label: "Framework", value: "Next.js 16" },
-      { icon: <Shield className="w-4 h-4" />, label: "Lighthouse", value: "100/100" },
+      { icon: <Zap className="w-4 h-4" />, label: "Framework", value: "Next.js" },
+      { icon: <Shield className="w-4 h-4" />, label: "Catalogue", value: "Precision Tools" },
       { icon: <Layers className="w-4 h-4" />, label: "Routing", value: "App Router" },
     ],
     architecture: {
       layers: [
-        { name: "Presentation", icon: <GitBranch className="w-4 h-4" />, items: ["Next.js", "React Server Components", "Tailwind CSS"], color: "#F59E0B" },
+        { name: "Presentation", icon: <GitBranch className="w-4 h-4" />, items: ["Next.js", "TypeScript", "Tailwind CSS"], color: "#F59E0B" },
         { name: "Server Actions", icon: <Zap className="w-4 h-4" />, items: ["Nodemailer", "Form Validation"], color: "#3B82F6" },
-        { name: "SEO Pipeline", icon: <Layers className="w-4 h-4" />, items: ["JSON-LD Schema", "Dynamic Metadata"], color: "#10B981" },
+        { name: "SEO Pipeline", icon: <Layers className="w-4 h-4" />, items: ["Metadata", "Sitemap & Robots"], color: "#10B981" },
       ],
     },
     visualStyle: { theme: "industrial", background: "none", typography: "sans", imageFrame: "none", borderRadius: "none" },
@@ -288,29 +314,29 @@ export async function submitContact(formData: FormData) {
   {
     slug: "navastitva",
     title: "NavAstitva",
-    tagline: "NGO & Foundation Platform",
-    role: "Frontend Developer",
-    duration: "1.5 Months",
+    tagline: "NGO Website & E-Certificate Portal",
+    role: "Full Stack Developer Intern",
+    duration: "Dec 2025 – May 2026",
     status: "Live",
-    teamSize: "Solo",
-    description: "A digital platform built for the NavAstitva foundation to track initiatives, publish survey and audit reports, and accept donations. Designed with a focus on transparency and public engagement.",
-    problemStatement: "The foundation needed a centralized platform to showcase their milestones, publish detailed audit/project reports for stakeholders, and streamline the donation process. Existing solutions were either too generic or lacked the specific reporting structure required.",
+    teamSize: "Team",
+    description: "A MERN-based e-certificate portal and responsive NGO website built for Nav Astitva Foundation to handle certificate generation, issuance, distribution, and public initiatives.",
+    problemStatement: "Nav Astitva Foundation needed a responsive web presence alongside an automated e-certificate generation and distribution workflow for beneficiaries across their programs.",
     hurdles: [
       {
-        title: "Client-side Routing Performance",
-        description: "The platform contains massive multi-page audit reports. Fetching them synchronously blocked the UI. I implemented React Router's lazy loading and code-splitting capabilities to chunk the application bundle, resulting in a 40% faster initial page load time."
+        title: "Automated Certificate Issuance & Routing",
+        description: "Handling multi-page foundation content alongside automated certificate generation workflows required modular React Router lazy loading and clean MERN REST API endpoints."
       }
     ],
     designDecisions: [
-      { label: "Frontend Build Tool", value: "Chose Vite with Rolldown over Create React App for blazingly fast Hot Module Replacement (HMR) and highly optimized production builds." },
-      { label: "Styling Methodology", value: "Implemented Tailwind CSS to maintain a consistent, utility-first design system that scales easily without bloated custom stylesheets." }
+      { label: "MERN E-Certificate Portal", value: "Implemented backend workflows using Node.js, Express.js, and MongoDB to generate, issue, and distribute e-certificates." },
+      { label: "Responsive Website Redesign", value: "Refactored key sections with React and Tailwind CSS to improve responsiveness across desktop and mobile devices." }
     ],
     outcomes: [
-      "Served 50+ multi-page audit reports with a 99% reduction in client-side memory bloat.",
-      "Accelerated initial page load speed by 65% (under 1.2s) using Vite chunking and lazy routing.",
-      "Boosted donation checkout completion rates by 25% with a streamlined, 2-click payment UI."
+      "Developed a MERN-based e-certificate portal for certificate generation, issuance, and distribution.",
+      "Improved the organization's website with a responsive redesign across devices.",
+      "Implemented and maintained scalable certificate-related workflows."
     ],
-    retrospective: "If I were to rebuild this platform for production scale today, I would implement Server-Side Rendering (SSR) using Next.js. Improving SEO for the public-facing reports is critical for an NGO's organic reach, which a React SPA struggles with out-of-the-box.",
+    retrospective: "Building both the public-facing responsive redesign and the internal certificate issuance workflows gave valuable end-to-end experience on production NGO software.",
     gallery: [
       "/projects/nav1.png",
       "/projects/nav2.png",
@@ -320,25 +346,25 @@ export async function submitContact(formData: FormData) {
       "/projects/nav6.png",
     ],
     features: [
-      "Dynamic reporting system (Survey, Project, Audit)",
-      "Integrated donation and product pages",
-      "Interactive timeline of milestones and initiatives",
-      "Responsive image gallery and career portal"
+      "MERN-based e-certificate generation, issuance, and distribution",
+      "Responsive NGO website redesign",
+      "Dynamic reporting, initiatives, and donation pages",
+      "Lazy-loaded routing for multi-section views"
     ],
-    tech: ["React 19", "Vite", "Tailwind CSS", "React Router v7"],
+    tech: ["React.js", "Node.js", "Express.js", "MongoDB", "Tailwind CSS", "REST APIs"],
     image: "/projects/nav1.png",
     github: "https://github.com/hck-anmol/NavAstitva",
     demo: "#",
     accent: "#E8293A",
     highlights: [
-      { icon: <Shield className="w-4 h-4" />, label: "Security", value: "High" },
-      { icon: <Zap className="w-4 h-4" />, label: "Performance", value: "Optimized" },
-      { icon: <Layers className="w-4 h-4" />, label: "Bundle Tool", value: "Rolldown" },
+      { icon: <Shield className="w-4 h-4" />, label: "Portal", value: "E-Certificates" },
+      { icon: <Zap className="w-4 h-4" />, label: "Stack", value: "MERN" },
+      { icon: <Layers className="w-4 h-4" />, label: "Design", value: "Responsive" },
     ],
     architecture: {
       layers: [
-        { name: "Frontend Core", icon: <GitBranch className="w-4 h-4" />, items: ["React 19", "Vite", "Tailwind CSS"], color: "#3B82F6" },
-        { name: "Navigation", icon: <Layers className="w-4 h-4" />, items: ["React Router v7", "Lazy Loading"], color: "#FF6B35" },
+        { name: "Frontend Core", icon: <GitBranch className="w-4 h-4" />, items: ["React.js", "Tailwind CSS", "React Router"], color: "#3B82F6" },
+        { name: "Backend & Workflows", icon: <Layers className="w-4 h-4" />, items: ["Node.js", "Express.js", "MongoDB", "REST APIs"], color: "#FF6B35" },
       ],
     },
     visualStyle: { theme: "organic", background: "none", typography: "serif", imageFrame: "browser", borderRadius: "lg" },
@@ -358,84 +384,5 @@ export const ReportRouter = () => (
     </Routes>
   </Suspense>
 );`,
-  },
-  {
-    slug: "climatrix",
-    title: "Climatrix",
-    tagline: "Dynamic Weather & Forecasting App",
-    role: "Frontend Developer",
-    duration: "3 Weeks",
-    status: "Live",
-    teamSize: "Solo",
-    description: "An interactive, real-time weather dashboard that adapts its visual theme based on current meteorological conditions. Features voice recognition for accessibility and seamless location-based forecasting.",
-    problemStatement: "Standard weather apps often feel static and require manual typing for locations. The goal was to create a highly tactile, voice-enabled weather dashboard that visually reflects the environment you are checking.",
-    hurdles: [
-      {
-        title: "Asynchronous State Races",
-        description: "When a user simultaneously clicked the geolocation button and spoke a city name into the voice search, the OpenWeather API would receive overlapping calls causing a state race condition that crashed the UI. I resolved this by implementing an AbortController within a custom `useWeatherFetcher` hook to cleanly cancel stale requests."
-      }
-    ],
-    designDecisions: [
-      { label: "Voice Search", value: "Integrated the Web Speech API (via react-speech-recognition) to allow users to search for cities completely hands-free, improving accessibility." },
-      { label: "Dynamic Theming", value: "Utilized Tailwind gradient overlays mapped dynamically to OpenWeatherMap weather codes (Clear, Rain, Snow) for an immersive UI." }
-    ],
-    outcomes: [
-      "Reduced location lookup time from 3 manual clicks to a single 1.5-second voice command.",
-      "Rendered 10+ dynamic WebGL-style weather gradients at a locked 60 FPS across mobile devices.",
-      "Cut repetitive API calls by 80% using custom React hooks and AbortController caching strategies."
-    ],
-    retrospective: "Handling browser geolocation edge cases (like users denying permission) initially caused UX friction. I learned the critical importance of providing immediate, graceful fallbacks (defaulting to a major city like New York) rather than blocking the UI to wait for user interaction.",
-    gallery: [
-      "/projects/image copy 8.png",
-      "/projects/image copy 9.png",
-      "/projects/image copy 10.png"
-    ],
-    features: [
-      "Real-time weather data & 5-day forecast via OpenWeatherMap",
-      "Voice-controlled city search (Speech Recognition)",
-      "HTML5 Geolocation automatic tracking",
-      "Dynamic background gradients reflecting live weather",
-      "Live digital clock and localized date formatting"
-    ],
-    tech: ["React", "Vite", "Tailwind CSS", "OpenWeather", "Web Speech API"],
-    image: "/projects/image copy 8.png",
-    github: "https://github.com/code-manush/Climatrix-A-Weather-Application",
-    demo: "#",
-    accent: "#3B82F6",
-    highlights: [
-      { icon: <Zap className="w-4 h-4" />, label: "API", value: "OpenWeather" },
-      { icon: <Shield className="w-4 h-4" />, label: "Accessibility", value: "Voice" },
-      { icon: <Layers className="w-4 h-4" />, label: "State", value: "Custom Hooks" },
-    ],
-    architecture: {
-      layers: [
-        { name: "Client View", icon: <GitBranch className="w-4 h-4" />, items: ["React 19", "Tailwind CSS"], color: "#3B82F6" },
-        { name: "Logic & State", icon: <Zap className="w-4 h-4" />, items: ["useGeolocation", "AbortController"], color: "#E8293A" },
-        { name: "External APIs", icon: <Layers className="w-4 h-4" />, items: ["OpenWeatherMap", "Web Speech API"], color: "#FF6B35" },
-      ],
-    },
-    visualStyle: { theme: "glassmorphic", background: "none", typography: "sans", imageFrame: "mobile", borderRadius: "full" },
-    codeSnippet: `// Geolocation & Voice Abort Controller
-const useWeatherFetcher = () => {
-  const [controller, setController] = useState(new AbortController());
-
-  const fetchWeather = async (query) => {
-    controller.abort(); // Cancel stale requests instantly
-    const newController = new AbortController();
-    setController(newController);
-    
-    try {
-      const res = await fetch(
-        \`https://api.openweathermap.org/data/2.5/weather?q=\${query}&appid=\${API_KEY}\`,
-        { signal: newController.signal }
-      );
-      return await res.json();
-    } catch (err) {
-      if (err.name === 'AbortError') return;
-      console.error('Weather Fetch Error', err);
-    }
-  };
-  return { fetchWeather };
-};`,
   }
 ];

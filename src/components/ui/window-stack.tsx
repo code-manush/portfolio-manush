@@ -86,11 +86,11 @@ export default function WindowStack({ imageUrl = "/IMG-20260209-WA0119.jpg" }: {
             <span className="ml-2 text-[10px] text-white/40 font-mono flex items-center gap-1"><Terminal className="w-3 h-3"/> zsh</span>
           </div>
           <div className="p-4 font-mono text-[11px] text-white/60 leading-relaxed">
-            <p className="text-emerald-400">~/projects/skillbuddy $ <span className="text-white">npm start</span></p>
-            <p className="text-white/40 mt-1">&gt; skillbuddy@1.0.0 start</p>
+            <p className="text-emerald-400">~/projects/assetflow $ <span className="text-white">npm start</span></p>
+            <p className="text-white/40 mt-1">&gt; assetflow@1.0.0 start</p>
             <p className="text-white/40">&gt; node server.js</p>
-            <p className="mt-2 text-yellow-300/80">[INFO] Gemini API Connected.</p>
-            <p className="text-yellow-300/80">[INFO] MongoDB cluster active.</p>
+            <p className="mt-2 text-yellow-300/80">[INFO] FAISS index loaded.</p>
+            <p className="text-yellow-300/80">[INFO] Prisma + SQL connected.</p>
             <p className="text-blue-400 mt-2">Server listening on port 5000...</p>
             <motion.div 
                animate={{ opacity: [1, 0] }} 

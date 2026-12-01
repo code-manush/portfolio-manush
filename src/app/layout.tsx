@@ -13,12 +13,11 @@ const spaceGrotesk = Space_Grotesk({
 });
 
 export const metadata: Metadata = {
-  title: "Manush Patel | Full Stack Developer & AI Engineer",
-  description: "Portfolio of Manush Patel - Building AI Systems, Full Stack Products, and Ideas That Scale.",
+  title: "Manush Patel | Software Developer — Full-Stack & Applied AI",
+  description: "Portfolio of Manush Patel — Computer Science undergraduate at IIIT Vadodara, Contractual SDE at Xelron, focused on Full-Stack Engineering and Applied AI.",
 };
 
 import Navbar from "@/components/layout/navbar";
-import CommandPalette from "@/components/features/CommandPalette";
 import MAssist from "@/components/features/MAssist";
 import CustomCursor from "@/components/ui/custom-cursor";
 import ParticleBackground from "@/components/ui/particle-background";
@@ -50,7 +49,6 @@ export default function RootLayout({
             {children}
           </PageTransition>
         </main>
-        <CommandPalette />
         <MAssist />
       </body>
     </html>

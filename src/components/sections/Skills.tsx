@@ -2,63 +2,90 @@
 
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { 
-  SiReact, SiNextdotjs, SiTailwindcss, SiJavascript, SiTypescript, 
-  SiNodedotjs, SiExpress, SiMongodb, SiFirebase, SiPython, 
-  SiPytorch, SiOpencv, SiGit, SiGithub, SiPostman, SiDocker, SiVercel,
-  SiJsonwebtokens, SiGoogle
+import {
+  SiC, SiCplusplus, SiPython, SiJavascript, SiTypescript,
+  SiHtml5, SiCss, SiReact, SiNextdotjs, SiTailwindcss,
+  SiNodedotjs, SiExpress, SiSocketdotio, SiJsonwebtokens, SiPrisma,
+  SiMongodb, SiMysql, SiNumpy, SiPandas, SiScikitlearn,
+  SiTensorflow, SiPytorch, SiOpencv, SiGoogle,
+  SiGit, SiGithub, SiPostman, SiDocker, SiVercel, SiRailway
 } from "react-icons/si";
-import { TbBrain, TbApi } from "react-icons/tb";
-import { Cpu } from "lucide-react";
+import { FaJava } from "react-icons/fa";
+import { TbBrain, TbApi, TbDatabase, TbVectorTriangle, TbSparkles } from "react-icons/tb";
+import { Cpu, MessageSquareCode } from "lucide-react";
 
 const skillCategories = [
   {
-    title: "Frontend",
+    title: "Programming Languages",
     label: "01",
     color: "#E8293A",
     skills: [
-      { name: "React", icon: SiReact, color: "#61DAFB" },
-      { name: "Next.js", icon: SiNextdotjs, color: "#ffffff" },
-      { name: "Tailwind CSS", icon: SiTailwindcss, color: "#06B6D4" },
+      { name: "C", icon: SiC, color: "#A8B9CC" },
+      { name: "C++", icon: SiCplusplus, color: "#00599C" },
+      { name: "Java", icon: FaJava, color: "#ED8B00" },
+      { name: "Python", icon: SiPython, color: "#3776AB" },
       { name: "JavaScript", icon: SiJavascript, color: "#F7DF1E" },
       { name: "TypeScript", icon: SiTypescript, color: "#3178C6" },
     ],
   },
   {
-    title: "Backend",
+    title: "Frontend Development",
     label: "02",
     color: "#FF6B35",
     skills: [
+      { name: "HTML", icon: SiHtml5, color: "#E34F26" },
+      { name: "CSS", icon: SiCss, color: "#1572B6" },
+      { name: "React.js", icon: SiReact, color: "#61DAFB" },
+      { name: "Next.js", icon: SiNextdotjs, color: "#ffffff" },
+      { name: "Tailwind CSS", icon: SiTailwindcss, color: "#06B6D4" },
+      { name: "React Native", icon: SiReact, color: "#61DAFB" },
+    ],
+  },
+  {
+    title: "Backend Development",
+    label: "03",
+    color: "#9B1C2E",
+    skills: [
       { name: "Node.js", icon: SiNodedotjs, color: "#339933" },
-      { name: "Express", icon: SiExpress, color: "#ffffff" },
+      { name: "Express.js", icon: SiExpress, color: "#ffffff" },
       { name: "REST APIs", icon: TbApi, color: "#007ACC" },
-      { name: "JWT", icon: SiJsonwebtokens, color: "#ffffff" }
+      { name: "WebSockets", icon: SiSocketdotio, color: "#ffffff" },
+      { name: "JWT", icon: SiJsonwebtokens, color: "#ffffff" },
+      { name: "Prisma ORM", icon: SiPrisma, color: "#5A67D8" },
     ],
   },
   {
     title: "Databases",
-    label: "03",
-    color: "#9B1C2E",
+    label: "04",
+    color: "#F59E0B",
     skills: [
       { name: "MongoDB", icon: SiMongodb, color: "#47A248" },
-      { name: "Firebase", icon: SiFirebase, color: "#FFCA28" },
+      { name: "MySQL", icon: SiMysql, color: "#4479A1" },
+      { name: "SQL", icon: TbDatabase, color: "#38BDF8" },
+      { name: "FAISS", icon: TbVectorTriangle, color: "#06B6D4" },
     ],
   },
   {
-    title: "AI / ML",
-    label: "04",
+    title: "AI / Machine Learning",
+    label: "05",
     color: "#3B82F6",
     skills: [
-      { name: "Python", icon: SiPython, color: "#3776AB" },
+      { name: "NumPy", icon: SiNumpy, color: "#4DABCF" },
+      { name: "Pandas", icon: SiPandas, color: "#E70488" },
+      { name: "Scikit-learn", icon: SiScikitlearn, color: "#F7931E" },
+      { name: "TensorFlow", icon: SiTensorflow, color: "#FF6F00" },
       { name: "PyTorch", icon: SiPytorch, color: "#EE4C2C" },
       { name: "OpenCV", icon: SiOpencv, color: "#5C3EE8" },
       { name: "YOLOv8", icon: TbBrain, color: "#00FFFF" },
-      { name: "Gemini API", icon: SiGoogle, color: "#4285F4" },
+      { name: "LLMs", icon: TbSparkles, color: "#A78BFA" },
+      { name: "RAG", icon: TbVectorTriangle, color: "#38BDF8" },
+      { name: "Gemini Embeddings", icon: SiGoogle, color: "#4285F4" },
+      { name: "Prompt Engineering", icon: MessageSquareCode, color: "#F472B6" },
     ],
   },
   {
-    title: "DevOps",
-    label: "05",
+    title: "Tools & Technologies",
+    label: "06",
     color: "#10B981",
     skills: [
       { name: "Git", icon: SiGit, color: "#F05032" },
@@ -66,6 +93,7 @@ const skillCategories = [
       { name: "Postman", icon: SiPostman, color: "#FF6C37" },
       { name: "Docker", icon: SiDocker, color: "#2496ED" },
       { name: "Vercel", icon: SiVercel, color: "#ffffff" },
+      { name: "Railway", icon: SiRailway, color: "#ffffff" },
     ],
   },
 ];
@@ -145,9 +173,9 @@ export default function Skills() {
                       />
 
                       {/* BRANCH NODE */}
-                      <div className="relative z-10 shrink-0 w-40 sm:w-48">
+                      <div className="relative z-10 shrink-0 w-44 sm:w-52">
                         <div 
-                          className={`px-6 py-4 rounded-xl border transition-all duration-500 flex flex-col items-center justify-center cursor-crosshair`}
+                          className="px-5 py-4 rounded-xl border transition-all duration-500 flex flex-col items-center justify-center text-center cursor-crosshair"
                           style={{
                             borderColor: isHovered ? cat.color : "rgba(255,255,255,0.1)",
                             backgroundColor: isHovered ? `${cat.color}15` : "rgba(10,10,10,0.8)",
@@ -155,14 +183,14 @@ export default function Skills() {
                           }}
                         >
                           <span className="text-[10px] font-mono mb-1 opacity-50" style={{ color: isHovered ? cat.color : "rgba(255,255,255,0.5)" }}>[{cat.label}]</span>
-                          <span className="font-bold font-heading tracking-wide text-sm sm:text-base" style={{ color: isHovered ? "#fff" : "rgba(255,255,255,0.6)" }}>
+                          <span className="font-bold font-heading tracking-wide text-xs sm:text-sm" style={{ color: isHovered ? "#fff" : "rgba(255,255,255,0.6)" }}>
                             {cat.title}
                           </span>
                         </div>
                       </div>
 
                       {/* LEAVES (SKILLS) */}
-                      <div className="flex gap-4 sm:gap-6 relative">
+                      <div className="flex gap-4 sm:gap-5 relative">
                         {/* Connection from Branch Node through Leaves */}
                         <div className="absolute left-[-2rem] sm:left-[-4rem] right-4 top-1/2 -translate-y-1/2 h-0.5 -z-10 transition-all duration-500" 
                              style={{ 
@@ -172,7 +200,11 @@ export default function Skills() {
                         />
 
                         {cat.skills.map((skill, j) => (
-                          <div key={j} className="relative z-10 group/skill">
+                          <div
+                            key={j}
+                            id={`skill-${skill.name.toLowerCase().replace(/[^a-z0-9]/g, '-')}`}
+                            className="relative z-10 group/skill transition-transform duration-300"
+                          >
                             <motion.div
                               whileHover={{ y: -5, scale: 1.1 }}
                               className="w-14 h-14 sm:w-16 sm:h-16 rounded-xl flex items-center justify-center bg-[#050505] border transition-all duration-500"
@@ -191,7 +223,7 @@ export default function Skills() {
                             </motion.div>
                             
                             {/* Skill Name Label */}
-                            <div className={`absolute -bottom-6 left-1/2 -translate-x-1/2 text-[10px] font-mono whitespace-nowrap transition-opacity duration-300 pointer-events-none ${isSpecificHover ? 'opacity-100' : 'opacity-0'}`} style={{ color: skill.color }}>
+                            <div className={`absolute -bottom-7 left-1/2 -translate-x-1/2 text-[9px] sm:text-[10px] font-mono text-center leading-tight max-w-[74px] transition-opacity duration-300 pointer-events-none ${isSpecificHover ? 'opacity-100' : 'opacity-0'}`} style={{ color: skill.color }}>
                               {skill.name}
                             </div>
                           </div>

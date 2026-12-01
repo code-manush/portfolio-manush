@@ -149,8 +149,6 @@ export function OrganicEnvironment() {
 export default function ThematicEnvironment({ slug }: { slug: string }) {
   switch (slug) {
     case 'traff-iq': return <TrafficEnvironment />;
-    case 'climatrix': return <WeatherEnvironment />;
-    case 'skillbuddy': return <StudyEnvironment />;
     case 'spenta-engineers': return <BlueprintEnvironment />;
     case 'navastitva': return <OrganicEnvironment />;
     default: return null;

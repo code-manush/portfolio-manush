@@ -2,87 +2,57 @@
 
 import { motion, useScroll, useTransform, useMotionValue, useInView } from "framer-motion";
 import { useRef, useState, useEffect } from "react";
-import { GraduationCap, Code, Briefcase, Rocket, TerminalSquare, Code2, BrainCircuit, GitMerge } from "lucide-react";
+import { GraduationCap, Trophy, TerminalSquare, Code2, BrainCircuit } from "lucide-react";
 
 const TIMELINE = [
   {
-    year: "2024",
-    title: "JEE Main",
-    subtitle: "98.81 Percentile",
-    description: "Cleared JEE Main with top percentile among 1M+ students, unlocking doors to premier engineering institutions.",
-    icon: <GraduationCap className="w-5 h-5" />,
-    color: "#FF6B35",
-    tags: ["Mathematics", "Physics", "Chemistry"],
-    status: "milestone",
-  },
-  {
-    year: "2024 - Present",
+    year: "Aug 2024",
     title: "IIIT Vadodara",
-    subtitle: "B.Tech CSE",
-    description: "Joined the Computer Science & Engineering program, diving deep into algorithms, OS, networks, and AI fundamentals.",
-    icon: <Code className="w-5 h-5" />,
+    subtitle: "Started B.Tech CSE",
+    description: "Began Bachelor of Technology in Computer Science & Engineering at IIIT Vadodara, building core foundations in DSA, OOP, DBMS, Operating Systems, and Computer Networks.",
+    icon: <GraduationCap className="w-5 h-5" />,
     color: "#E8293A",
-    tags: ["CSE", "Systems Engineering"],
+    tags: ["C++", "Java", "Python"],
     status: "current",
   },
   {
     year: "2024 - 2025",
-    title: "Full Stack Development",
-    subtitle: "Mastering the MERN Stack",
-    description: "Began my journey into web development, building robust backend architectures and highly interactive React applications.",
+    title: "Programming & Full-Stack Foundation",
+    subtitle: "Web & Backend Engineering",
+    description: "Developed a strong foundation in programming and full-stack web development across modern frontend frameworks, REST APIs, and databases.",
     icon: <TerminalSquare className="w-5 h-5" />,
     color: "#9B1C2E",
-    tags: ["React", "Node.js", "MongoDB"],
+    tags: ["React.js", "Next.js", "Node.js", "MongoDB"],
     status: "milestone",
   },
   {
     year: "2025 - Present",
-    title: "DSA & CP",
-    subtitle: "Algorithmic Problem Solving",
-    description: "Shifted focus towards mastering data structures and algorithms, achieving 3★ on CodeChef and solving 200+ problems.",
+    title: "DSA & Competitive Programming",
+    subtitle: "300+ LeetCode & CodeChef 3-Star",
+    description: "Solved 300+ problems on LeetCode across graphs, trees, and dynamic programming, and earned a 3-Star rating on CodeChef.",
     icon: <Code2 className="w-5 h-5" />,
     color: "#FF6B35",
-    tags: ["C++", "Algorithms", "CodeChef"],
+    tags: ["C++", "Java", "Python"],
     status: "current",
   },
   {
     year: "2025 - Present",
-    title: "AI & Computer Vision",
-    subtitle: "Machine Learning Engineering",
-    description: "Started diving deep into neural networks, PyTorch, and deploying real-time computer vision models like YOLOv8.",
+    title: "AI, ML & LLM Applications",
+    subtitle: "Applied AI & Retrieval Systems",
+    description: "Explored machine learning, computer vision, LLMs, embeddings, and retrieval-augmented generation pipelines in practical software systems.",
     icon: <BrainCircuit className="w-5 h-5" />,
     color: "#E8293A",
-    tags: ["PyTorch", "YOLOv8", "OpenCV"],
+    tags: ["PyTorch", "YOLOv8", "LLMs", "RAG"],
     status: "current",
   },
   {
     year: "2025 - 2026",
-    title: "Nav Astitva Foundation",
-    subtitle: "Full Stack SDE Intern",
-    description: "Built the NGO's core web platform with scalable MERN architecture and engineered an automated certificate generation system.",
-    icon: <Briefcase className="w-5 h-5" />,
+    title: "National Hackathons & Competitions",
+    subtitle: "Intellify 4.0, Hackatron & Odoo",
+    description: "Competed in national-level hackathons: secured 2nd Runner-Up at Intellify 4.0 (200+ teams), Finalist at Hackatron IIIT Gwalior (1,000+ teams), and Finalist at Odoo Hackathon (20,000+ participants).",
+    icon: <Trophy className="w-5 h-5" />,
     color: "#9B1C2E",
-    tags: ["Internship", "MERN", "Automation"],
-    status: "milestone",
-  },
-  {
-    year: "2025 - Present",
-    title: "Spenta Engineers",
-    subtitle: "Full Stack Developer",
-    description: "End-to-end ownership of production applications — from architecture to deployment, SEO optimization, and infrastructure management.",
-    icon: <Rocket className="w-5 h-5" />,
-    color: "#E8293A",
-    tags: ["Production", "Full Stack", "DevOps"],
-    status: "current",
-  },
-  {
-    year: "2026",
-    title: "GirlScript Summer of Code",
-    subtitle: "Open Source Contributor",
-    description: "Actively contributed to multiple repositories, enhanced codebase quality, and collaborated with global maintainers.",
-    icon: <GitMerge className="w-5 h-5" />,
-    color: "#FF6B35",
-    tags: ["GSSoC", "Open Source", "Community"],
+    tags: ["Next.js", "Python", "OpenCV", "TypeScript"],
     status: "milestone",
   },
 ];
@@ -310,7 +280,7 @@ export default function GrowthTimeline() {
   const pathHeight = useTransform(scrollYProgress, [0, 1], ["0%", "100%"]);
 
   return (
-    <section id="experience" className="py-24 relative overflow-hidden">
+    <section id="timeline" className="py-24 relative overflow-hidden">
       <YearMatrix activeYear={TIMELINE[activeIndex].year} />
 
       {/* Top Divider */}
@@ -328,7 +298,7 @@ export default function GrowthTimeline() {
           <h2 className="text-4xl md:text-5xl font-bold font-heading">
             The <span className="text-gradient">Timeline</span>
           </h2>
-          <p className="text-muted-foreground mt-3 text-sm">A unified chronological map of my education, skills, and work experience.</p>
+          <p className="text-muted-foreground mt-3 text-sm">A chronological map of my academic milestones, problem-solving, and technical growth.</p>
         </motion.div>
 
         <div ref={containerRef} className="relative pb-10">

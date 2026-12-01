@@ -8,6 +8,7 @@ import Projects from "@/components/sections/Projects";
 import Skills from "@/components/sections/Skills";
 import Achievements from "@/components/sections/Achievements";
 import GrowthTimeline from "@/components/sections/GrowthTimeline";
+import Experience from "@/components/sections/Experience";
 
 
 import Contact from "@/components/sections/Contact";
@@ -38,6 +39,7 @@ export default function Home() {
         <MarqueeTicker />
         <About />
         <GrowthTimeline />
+        <Experience />
         <Projects />
         <Skills />
 

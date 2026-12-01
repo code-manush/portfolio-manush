@@ -8,17 +8,17 @@ import WebGLShader from "@/components/ui/webgl-shader";
 import { ArrowRight, Download, Code, Cpu, GitMerge } from "lucide-react";
 
 const badges = [
-  { icon: <Code className="w-3.5 h-3.5" />, text: "Full Stack MERN" },
-  { icon: <Cpu className="w-3.5 h-3.5" />, text: "AI & Computer Vision" },
-  { icon: <GitMerge className="w-3.5 h-3.5" />, text: "Open Source" },
+  { icon: <Code className="w-3.5 h-3.5" />, text: "Full-Stack Engineering" },
+  { icon: <Cpu className="w-3.5 h-3.5" />, text: "Applied AI & LLMs" },
+  { icon: <GitMerge className="w-3.5 h-3.5" />, text: "Contractual SDE @ Xelron" },
 ];
 
 const PASSION_WORDS = [
-  "blending AI with sleek interfaces.",
-  "building scalable web applications.",
-  "crafting beautiful UI/UX designs.",
-  "solving complex real-world problems.",
-  "contributing to open source."
+  "Full-Stack Engineering & Applied AI.",
+  "building practical software solutions.",
+  "LLMs, embeddings & retrieval systems.",
+  "developing scalable web applications.",
+  "competitive programming & problem-solving."
 ];
 
 export default function Hero() {
@@ -179,8 +179,8 @@ export default function Hero() {
             className="flex flex-col gap-3 mt-2"
           >
             <div className="text-white/70 font-medium text-lg max-w-lg leading-relaxed min-h-[4.5rem]">
-              CSE Student at <span className="text-white/90 font-semibold">IIIT Vadodara</span>.<br />
-              Passionate about <span className="text-white/90">{text}</span>
+              Computer Science undergraduate at <span className="text-white/90 font-semibold">IIIT Vadodara</span> &amp; Contractual SDE at <span className="text-white/90 font-semibold">Xelron</span>.<br />
+              Software Developer interested in <span className="text-white/90">{text}</span>
               <span className="animate-pulse inline-block w-[2px] h-[1em] bg-primary ml-1 align-middle" />
             </div>
             <div className="flex flex-wrap gap-2.5 mt-1">
@@ -223,11 +223,22 @@ export default function Hero() {
             </MagneticButton>
             <MagneticButton>
               <a
-                href="/resume.pdf" target="_blank" rel="noreferrer"
+                href="/resume-campus.pdf" target="_blank" rel="noreferrer"
                 className="group flex items-center gap-2 px-7 py-3.5 rounded-full font-semibold text-white/80 text-sm border border-white/10 hover:bg-white/5 hover:border-white/20 hover:text-white transition-all backdrop-blur-sm shadow-[0_0_15px_rgba(0,0,0,0.1)] inline-block"
               >
                 <span className="flex items-center gap-2">
-                  Download Resume
+                  Campus Resume
+                  <Download className="w-4 h-4 group-hover:-translate-y-0.5 transition-transform" />
+                </span>
+              </a>
+            </MagneticButton>
+            <MagneticButton>
+              <a
+                href="/resume-professional.pdf" target="_blank" rel="noreferrer"
+                className="group flex items-center gap-2 px-7 py-3.5 rounded-full font-semibold text-white/80 text-sm border border-white/10 hover:bg-white/5 hover:border-white/20 hover:text-white transition-all backdrop-blur-sm shadow-[0_0_15px_rgba(0,0,0,0.1)] inline-block"
+              >
+                <span className="flex items-center gap-2">
+                  Professional Resume
                   <Download className="w-4 h-4 group-hover:-translate-y-0.5 transition-transform" />
                 </span>
               </a>

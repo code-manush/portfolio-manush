@@ -86,16 +86,16 @@ export default function HolographicCard() {
             <p><span className="text-[#ff7b72]">const</span> <span className="text-[#79c0ff]">developer</span> <span className="text-[#ff7b72]">=</span> {"{"}</p>
 
             <p className="ml-4"><span className="text-[#79c0ff]">name</span><span className="text-[#c9d1d9]">:</span> <span className="text-[#a5d6ff]">"Manush Patel"</span>,</p>
-            <p className="ml-4"><span className="text-[#79c0ff]">role</span><span className="text-[#c9d1d9]">:</span> <span className="text-[#a5d6ff]">"Systems Engineer"</span>,</p>
+            <p className="ml-4"><span className="text-[#79c0ff]">role</span><span className="text-[#c9d1d9]">:</span> <span className="text-[#a5d6ff]">"Software Developer"</span>,</p>
 
             <p className="ml-4 mt-1"><span className="text-[#79c0ff]">focus</span><span className="text-[#c9d1d9]">:</span> [</p>
-            <p className="ml-8 text-[#a5d6ff]">"Backend Architecture"<span className="text-[#c9d1d9]">,</span></p>
-            <p className="ml-8 text-[#a5d6ff]">"Data Pipelines"<span className="text-[#c9d1d9]">,</span></p>
-            <p className="ml-8 text-[#a5d6ff]">"AI Integration"<span className="text-[#c9d1d9]">,</span></p>
+            <p className="ml-8 text-[#a5d6ff]">"Full-Stack Engineering"<span className="text-[#c9d1d9]">,</span></p>
+            <p className="ml-8 text-[#a5d6ff]">"Applied AI &amp; LLMs"<span className="text-[#c9d1d9]">,</span></p>
+            <p className="ml-8 text-[#a5d6ff]">"Retrieval Systems"<span className="text-[#c9d1d9]">,</span></p>
             <p className="ml-4">],</p>
 
-            <p className="ml-4 mt-1"><span className="text-[#79c0ff]">currentlyBuilding</span><span className="text-[#c9d1d9]">:</span></p>
-            <p className="ml-8"><span className="text-[#a5d6ff]">"systems that scale & perform"</span>,</p>
+            <p className="ml-4 mt-1"><span className="text-[#79c0ff]">current</span><span className="text-[#c9d1d9]">:</span></p>
+            <p className="ml-8"><span className="text-[#a5d6ff]">"Contractual SDE @ Xelron"</span>,</p>
             <p>{"}"};</p>
 
             <motion.span

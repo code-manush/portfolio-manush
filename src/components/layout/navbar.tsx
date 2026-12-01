@@ -3,7 +3,7 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X, Terminal, Keyboard } from "lucide-react";
+import { Menu, X, Terminal } from "lucide-react";
 import MagneticButton from "@/components/ui/magnetic-button";
 
 const navLinks = [
@@ -53,8 +53,8 @@ export default function Navbar() {
         </Link>
 
         {/* Desktop Nav */}
-        <nav className="hidden md:flex items-center gap-8">
-          <ul className="flex items-center gap-7">
+        <nav className="hidden lg:flex items-center gap-5 xl:gap-7">
+          <ul className="flex items-center gap-5 xl:gap-7">
             {navLinks.map((link) => (
               <li key={link.name}>
                 <Link
@@ -71,35 +71,36 @@ export default function Navbar() {
             ))}
           </ul>
 
-          {/* Ctrl+K hint */}
-          <button
-            onClick={() => window.dispatchEvent(new KeyboardEvent("keydown", { key: "k", ctrlKey: true }))}
-            className="hidden lg:flex items-center gap-2 px-3 py-1.5 rounded-md text-xs text-muted-foreground border border-white/10 hover:border-primary/30 hover:text-white transition-all"
-          >
-            <Keyboard className="w-3 h-3" />
-            <span>Ctrl K</span>
-          </button>
-
-          <MagneticButton>
-            <a
-              href="/resume.pdf" target="_blank" rel="noreferrer"
-              className="relative px-6 py-2.5 rounded-full text-sm font-semibold text-white overflow-hidden group transition-all inline-block"
-              style={{
-                background: "linear-gradient(135deg, #E8293A, #9B1C2E)",
-                boxShadow: "0 0 20px rgba(232,41,58,0.3)",
-              }}
-            >
-              <span className="relative z-10">Resume</span>
-              <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity"
-                style={{ background: "linear-gradient(135deg, #ff4d5e, #E8293A)" }}
-              />
-            </a>
-          </MagneticButton>
+          <div className="flex items-center gap-2.5">
+            <MagneticButton>
+              <a
+                href="/resume-campus.pdf" target="_blank" rel="noreferrer"
+                className="relative px-4 xl:px-5 py-2.5 rounded-full text-xs xl:text-sm font-semibold text-white overflow-hidden group transition-all inline-block whitespace-nowrap"
+                style={{
+                  background: "linear-gradient(135deg, #E8293A, #9B1C2E)",
+                  boxShadow: "0 0 20px rgba(232,41,58,0.3)",
+                }}
+              >
+                <span className="relative z-10">Campus Resume</span>
+                <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity"
+                  style={{ background: "linear-gradient(135deg, #ff4d5e, #E8293A)" }}
+                />
+              </a>
+            </MagneticButton>
+            <MagneticButton>
+              <a
+                href="/resume-professional.pdf" target="_blank" rel="noreferrer"
+                className="relative px-4 xl:px-5 py-2.5 rounded-full text-xs xl:text-sm font-semibold text-white/90 border border-white/15 hover:border-primary/50 hover:bg-white/5 overflow-hidden group transition-all inline-block whitespace-nowrap"
+              >
+                <span className="relative z-10">Professional Resume</span>
+              </a>
+            </MagneticButton>
+          </div>
         </nav>
 
         {/* Mobile Toggle */}
         <button
-          className="md:hidden relative z-50 text-white p-2 rounded-md border border-white/10"
+          className="lg:hidden relative z-50 text-white p-2 rounded-md border border-white/10"
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
         >
           {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
@@ -112,7 +113,7 @@ export default function Navbar() {
               initial={{ opacity: 0, y: -20 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -20 }}
-              className="absolute top-0 left-0 w-full h-screen glass bg-background/98 flex flex-col items-center justify-center gap-8 md:hidden"
+              className="absolute top-0 left-0 w-full h-screen glass bg-background/98 flex flex-col items-center justify-center gap-8 lg:hidden"
             >
               <ul className="flex flex-col items-center gap-6">
                 {navLinks.map((link) => (
@@ -127,13 +128,23 @@ export default function Navbar() {
                   </li>
                 ))}
               </ul>
-              <a
-                href="/resume.pdf" target="_blank" rel="noreferrer"
-                className="px-8 py-4 rounded-full text-white font-semibold text-lg inline-block text-center"
-                style={{ background: "linear-gradient(135deg, #E8293A, #9B1C2E)", boxShadow: "0 0 30px rgba(232,41,58,0.3)" }}
-              >
-                Download Resume
-              </a>
+              <div className="flex flex-col items-center gap-4">
+                <a
+                  href="/resume-campus.pdf" target="_blank" rel="noreferrer"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="px-8 py-4 rounded-full text-white font-semibold text-lg inline-block text-center"
+                  style={{ background: "linear-gradient(135deg, #E8293A, #9B1C2E)", boxShadow: "0 0 30px rgba(232,41,58,0.3)" }}
+                >
+                  Campus Resume
+                </a>
+                <a
+                  href="/resume-professional.pdf" target="_blank" rel="noreferrer"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="px-8 py-4 rounded-full text-white font-semibold text-lg inline-block text-center border border-white/15 bg-white/5 hover:bg-white/10 transition-colors"
+                >
+                  Professional Resume
+                </a>
+              </div>
             </motion.div>
           )}
         </AnimatePresence>

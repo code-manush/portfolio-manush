@@ -9,11 +9,11 @@ type CommandLog = {
 };
 
 const COMMANDS: Record<string, string> = {
-  whoami: "Manush Patel — Full Stack Developer & AI Engineer.\nCSE Student at IIIT Vadodara. Building systems that matter.",
-  skills: "FRONTEND  → React, Next.js, Tailwind CSS, TypeScript\nBACKEND   → Node.js, Express.js, REST APIs\nAI/ML     → Python, PyTorch, OpenCV, YOLOv8\nDATABASE  → MongoDB, Firebase\nTOOLS     → Git, Docker, Vercel, Postman",
-  projects: "01 Traff-IQ     → AI Traffic Management System (YOLOv8 + React)\n02 SkillBuddy   → AI Learning Platform (Gemini API + MERN)",
-  experience: "► Full Stack Developer    @ Spenta Engineers   [Present]\n► Full Stack SDE Intern   @ Nav Astitva Found. [Past]\n► Open Source Contributor @ GSSoC             [Past]",
-  contact: "EMAIL     → manush@example.com\nLINKEDIN  → /in/manushpatel\nGITHUB    → github.com/manush",
+  whoami: "Manush Patel — Software Developer (Full-Stack Engineering & Applied AI).\nB.Tech CSE undergraduate at IIIT Vadodara (CPI: 7.62) | Contractual SDE @ Xelron.",
+  skills: "LANGUAGES → C, C++, Java, Python, JavaScript, TypeScript\nFRONTEND  → HTML, CSS, React.js, Next.js, Tailwind CSS, React Native\nBACKEND   → Node.js, Express.js, REST APIs, WebSockets, JWT, Prisma ORM\nDATABASES → MongoDB, MySQL, SQL, FAISS\nAI / ML   → NumPy, Pandas, Scikit-learn, TensorFlow, PyTorch, OpenCV, YOLOv8, LLMs, RAG, Gemini Embeddings, Prompt Engineering\nTOOLS     → Git, GitHub, Postman, Docker, Vercel, Railway",
+  projects: "01 TruthLens  → Multi-Modal Disinformation & Deepfake Tracker (2nd Runner-Up, Intellify 4.0)\n02 AssetFlow  → AI-Powered IT Asset Management Platform (RAG + FAISS + LLaMA)\n03 TRAFF-IQ   → Intelligent Traffic Management (YOLOv8 + OpenCV · Hackatron Finalist)",
+  experience: "► Contractual SDE             @ Xelron                  [Aug 2026 – Present]\n► Full Stack Developer        @ Spenta Engineers        [Dec 2025 – Jun 2026]\n► Full Stack Developer Intern @ Nav Astitva Foundation  [Dec 2025 – May 2026]",
+  contact: "EMAIL     → manushpatel1426@gmail.com\nLINKEDIN  → linkedin.com/in/manushpatel14\nGITHUB    → github.com/code-manush",
   clear: "",
   help: "AVAILABLE COMMANDS\n──────────────────\nwhoami      About Manush\nskills      Technical stack\nprojects    Featured work\nexperience  Work history\ncontact     Get in touch\nclear       Clear terminal\nhelp        Show this menu",
 };
